@@ -63,10 +63,19 @@ VITE_API_PROXY_TARGET=http://localhost:4100
 | `/deposit` | Deposit flow + plan selection (signed in) |
 | `/withdraw` | Withdrawal request + payout details (signed in) |
 | `/transactions` | Filterable activity ledger (signed in) |
-| `/admin` | Admin console (admin role only) |
+| `/admin` | Admin console (admin role only): overview, investors, withdrawals, deposits, login records, settings |
 
 `HashRouter` is used, so links look like `http://localhost:5173/#/dashboard` and deep links
 work on any static host.
+
+### Admin login records
+
+The admin console has a **Login records** tab. Every sign-in attempt made through the sign-in
+page is recorded by the backend (`new-fintech_backend`, table `login_records`) with the email
+entered, result (signed in, wrong password, unknown email, suspended account), IP address,
+browser/device and timestamp. The tab shows totals, supports searching by email, name or IP,
+filtering by result, pagination, refresh, and **Export CSV** of the currently filtered records
+so the data can be reused elsewhere. Passwords are never included in these records.
 
 ### Forgot password
 

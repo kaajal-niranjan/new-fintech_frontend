@@ -9,12 +9,14 @@ import { useApp } from "../../context/useApp.js";
 import { fromCents, initials, money, pct, shortDate, toCents } from "../../lib/format.js";
 import { planShortLabel } from "../../lib/plans.js";
 import { confirmDialog, toast } from "../../ui/feedback.js";
+import LoginRecords from "./LoginRecords.jsx";
 
 const TABS = [
   { id: "overview", label: "Overview" },
   { id: "users", label: "Investors" },
   { id: "withdrawals", label: "Withdrawals" },
   { id: "deposits", label: "Deposits" },
+  { id: "logins", label: "Login records" },
   { id: "settings", label: "Settings" }
 ];
 
@@ -487,7 +489,7 @@ export default function AdminPage() {
         <div className="page-head">
           <div>
             <h1>Admin console</h1>
-            <p>Manage investors, interest, deposits and payouts.</p>
+            <p>Manage investors, interest, deposits, payouts and sign-in records.</p>
           </div>
           <div className="page-actions">
             <button className="btn btn-ghost" id="runAllBtn" type="button" onClick={runAll} disabled={busy}>
@@ -775,6 +777,10 @@ export default function AdminPage() {
               </table>
             </div>
           </div>
+        </section>
+
+        <section className={`admin-section${tab === "logins" ? " active" : ""}`} id="tab-logins">
+          {tab === "logins" ? <LoginRecords /> : null}
         </section>
 
         <section className={`admin-section${tab === "settings" ? " active" : ""}`} id="tab-settings">

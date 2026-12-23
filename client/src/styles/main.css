@@ -1036,6 +1036,25 @@ table.table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-wi
 .admin-tabs button.active { background: var(--surface-3); color: var(--text); }
 .admin-section { display: none; }
 .admin-section.active { display: block; }
+.login-records-toolbar {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px;
+  padding: 0 22px 18px;
+}
+.login-records-toolbar .field { margin-bottom: 0; }
+.login-records-toolbar .search { flex: 1 1 180px; min-width: 160px; }
+.login-records-toolbar .select-field { flex: 0 1 160px; min-width: 140px; }
+.login-records-toolbar .btn { flex: 0 0 auto; }
+.login-records-footer {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  flex-wrap: wrap; padding: 14px 22px; border-top: 1px solid var(--line);
+}
+.login-records-table { min-width: 880px; }
+.login-records-table th:nth-child(1), .login-records-table td:nth-child(1),
+.login-records-table th:nth-child(2), .login-records-table td:nth-child(2),
+.login-records-table th:nth-child(4), .login-records-table td:nth-child(4),
+.login-records-table th:nth-child(5), .login-records-table td:nth-child(5) { white-space: nowrap; }
+.login-records-table .sub { font-size: 0.76rem; color: var(--muted-2); }
+.login-records-table .badge { white-space: nowrap; }
 .mini-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
 .mini { padding: 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
 .mini .k { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }

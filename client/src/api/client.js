@@ -53,6 +53,31 @@ async function request(path, { method = "GET", body, signal } = {}) {
   return payload ? payload.data : null;
 }
 
+async function requestText(path) {
+  const response = await fetch(`/api${path}`, {
+    credentials: "include",
+    headers: { accept: "text/csv" }
+  });
+
+  if (!response.ok) {
+    let payload = null;
+    try {
+      payload = await response.json();
+    } catch {
+      payload = null;
+    }
+    const error = payload && payload.error;
+    throw new ApiError(
+      (error && error.message) || `Request failed (${response.status}).`,
+      response.status,
+      error && error.code,
+      error && error.details
+    );
+  }
+
+  return response.text();
+}
+
 export const api = {
   session: () => request("/auth/session"),
   login: (body) => request("/auth/login", { method: "POST", body }),
@@ -69,6 +94,12 @@ export const api = {
   topUpWallet: (body) => request("/wallet/topups", { method: "POST", body }),
   transferToPlan: (body) => request("/wallet/transfers", { method: "POST", body }),
   adminOverview: () => request("/admin/overview"),
+  adminLogins: ({ q = "", status = "all", limit = 25, offset = 0 } = {}) =>
+    request(
+      `/admin/logins?q=${encodeURIComponent(q)}&status=${encodeURIComponent(status)}&limit=${limit}&offset=${offset}`
+    ),
+  adminLoginsCsv: ({ q = "", status = "all" } = {}) =>
+    requestText(`/admin/logins/export.csv?q=${encodeURIComponent(q)}&status=${encodeURIComponent(status)}`),
   adminCreditInterest: (id) => request(`/admin/users/${id}/interest`, { method: "POST" }),
   adminAdjust: (id, body) => request(`/admin/users/${id}/adjustments`, { method: "POST", body }),
   adminSetStatus: (id, status) =>
