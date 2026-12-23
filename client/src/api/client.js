@@ -58,6 +58,8 @@ export const api = {
   login: (body) => request("/auth/login", { method: "POST", body }),
   register: (body) => request("/auth/register", { method: "POST", body }),
   logout: () => request("/auth/logout", { method: "POST" }),
+  forgotPassword: (body) => request("/auth/forgot-password", { method: "POST", body }),
+  resetPassword: (body) => request("/auth/reset-password", { method: "POST", body }),
   config: () => request("/config"),
   rate: ({ refresh = false } = {}) => request(`/rate${refresh ? "?refresh=1" : ""}`),
   transactions: ({ type = "all", limit = 25, offset = 0 } = {}) =>

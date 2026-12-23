@@ -12,6 +12,8 @@ import Spinner from "../components/ui/Spinner.jsx";
 import LandingPage from "../features/landing/LandingPage.jsx";
 import PlansPage from "../features/plans/PlansPage.jsx";
 import LoginPage from "../features/auth/LoginPage.jsx";
+import ForgotPasswordPage from "../features/auth/ForgotPasswordPage.jsx";
+import ResetPasswordPage from "../features/auth/ResetPasswordPage.jsx";
 import DashboardPage from "../features/dashboard/DashboardPage.jsx";
 import WalletPage from "../features/wallet/WalletPage.jsx";
 import DepositPage from "../features/deposits/DepositPage.jsx";
@@ -24,6 +26,8 @@ const TITLES = {
   "/": "New Fintech Brand — six USDT plans at 5% and 7% (Demo)",
   "/plans": "Plans — New Fintech Brand (Demo)",
   "/login": "Sign in — New Fintech Brand (Demo)",
+  "/forgot-password": "Forgot password — New Fintech Brand (Demo)",
+  "/reset-password": "Reset password — New Fintech Brand (Demo)",
   "/dashboard": "Dashboard — New Fintech Brand (Demo)",
   "/wallet": "Wallet — New Fintech Brand (Demo)",
   "/deposit": "Deposit funds — New Fintech Brand (Demo)",
@@ -56,6 +60,8 @@ function Shell() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/plans" element={<PlansPage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/calculator" element={<CalculatorPage />} />
           <Route path="/wallet" element={<WalletPage />} />
           <Route

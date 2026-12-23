@@ -55,6 +55,8 @@ VITE_API_PROXY_TARGET=http://localhost:4100
 | `/` | Landing page + quick estimate |
 | `/plans` | Plan comparison, available to guests |
 | `/login` | Sign in / sign up |
+| `/forgot-password` | Request a password reset email |
+| `/reset-password` | Choose a new password from the emailed link (`?token=...`) |
 | `/calculator` | Day-wise interest calculator |
 | `/wallet` | Wallet top-ups and card-fee preview |
 | `/dashboard` | Investor dashboard (signed in) |
@@ -65,6 +67,26 @@ VITE_API_PROXY_TARGET=http://localhost:4100
 
 `HashRouter` is used, so links look like `http://localhost:5173/#/dashboard` and deep links
 work on any static host.
+
+### Forgot password
+
+"Forgot password?" on the sign-in page opens `/#/forgot-password`. Entering an email calls
+`POST /api/auth/forgot-password` and always shows the same "check your inbox" message. The
+backend emails a single-use link shaped like:
+
+```
+https://your-frontend-host/#/reset-password?token=<token>
+```
+
+Clicking it opens `/#/reset-password`, where the investor enters and confirms a new password
+(8+ characters). Submitting calls `POST /api/auth/reset-password`; the backend updates the
+scrypt hash, signs out all existing sessions and invalidates the link. The page then offers a
+link to sign in with the new password.
+
+Reset emails are sent by the backend (`new-fintech_backend`, SMTP settings there). Until
+`SMTP_HOST` is configured, development mode returns a preview link that the forgot-password
+page shows directly so the flow can be tested locally. The link points at `APP_ORIGIN` on the
+backend, so set that to this site's public URL when deploying.
 
 ---
 
@@ -100,6 +122,7 @@ client/
       feedback/           toast stack + confirm dialog hosts
     features/
       landing/ plans/ auth/ dashboard/ wallet/
+      (auth/ = LoginPage, ForgotPasswordPage, ResetPasswordPage)
       deposits/ withdrawals/ transactions/ calculator/ admin/
     lib/                  format, plan + calculator helpers, tx metadata
     styles/main.css       design system

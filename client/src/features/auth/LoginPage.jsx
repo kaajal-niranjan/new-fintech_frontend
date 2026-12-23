@@ -155,6 +155,16 @@ export default function LoginPage() {
               />
             </div>
             <div className="error-text" id="loginError">{loginError}</div>
+            <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 6 }}>
+              <Link
+                to="/forgot-password"
+                state={{ email: loginEmail }}
+                className="link small"
+                id="forgotPasswordLink"
+              >
+                Forgot password?
+              </Link>
+            </div>
             <button
               className="btn btn-primary btn-block"
               type="submit"
