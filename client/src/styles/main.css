@@ -440,6 +440,29 @@ p { margin: 0 0 1em; }
   font-size: 0.8rem;
   color: var(--muted);
 }
+.password-field { position: relative; }
+.password-field .password-input { padding-right: 48px; }
+.password-toggle {
+  position: absolute;
+  right: 6px; top: 50%;
+  transform: translateY(-50%);
+  width: 38px; height: 38px;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.password-toggle:hover { color: var(--text); background: rgba(15, 35, 80, 0.06); }
+.password-toggle:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.55);
+  outline-offset: 1px;
+  color: var(--brand);
+}
+.password-toggle[aria-pressed="true"] { color: var(--brand); }
 .select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
 .help { font-size: 0.76rem; color: var(--muted-2); margin-top: 6px; }
 .error-text { font-size: 0.78rem; color: var(--danger); margin-top: 6px; }

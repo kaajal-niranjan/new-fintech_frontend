@@ -77,6 +77,13 @@ browser/device and timestamp. The tab shows totals, supports searching by email,
 filtering by result, pagination, refresh, and **Export CSV** of the currently filtered records
 so the data can be reused elsewhere. Passwords are never included in these records.
 
+### Show / hide password
+
+Every password field (sign in, create account, new password and confirm password) uses the
+shared `PasswordInput` component: an eye icon inside the field toggles between masked and
+visible text without losing what you typed. The button is keyboard accessible and announces
+its state as "Show password" / "Hide password".
+
 ### Forgot password
 
 "Forgot password?" on the sign-in page opens `/#/forgot-password`. Entering an email calls
@@ -127,7 +134,7 @@ client/
     api/client.js         fetch wrapper: cookies + CSRF header
     context/              session/config/rate provider + useApp hook
     components/           Header, Footer, Guards, TxRow, Icon, ErrorBoundary
-      ui/                 Button, Card, Field, Badge, Modal, Spinner, EmptyState, PageHead
+      ui/                 Button, Card, Field, PasswordInput, Badge, Modal, Spinner, EmptyState, PageHead
       feedback/           toast stack + confirm dialog hosts
     features/
       landing/ plans/ auth/ dashboard/ wallet/

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useApp } from "../../context/useApp.js";
+import PasswordInput from "../../components/ui/PasswordInput.jsx";
 import { toast } from "../../ui/feedback.js";
 
 function safeNext(value) {
@@ -143,10 +144,8 @@ export default function LoginPage() {
             </div>
             <div className="field">
               <label htmlFor="loginPassword">Password</label>
-              <input
+              <PasswordInput
                 id="loginPassword"
-                className="input"
-                type="password"
                 placeholder="••••••••"
                 autoComplete="current-password"
                 required
@@ -247,10 +246,8 @@ export default function LoginPage() {
               </div>
               <div className="field">
                 <label htmlFor="suPassword">Password</label>
-                <input
+                <PasswordInput
                   id="suPassword"
-                  className="input"
-                  type="password"
                   placeholder="8+ characters"
                   autoComplete="new-password"
                   required

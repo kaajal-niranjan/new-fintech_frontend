@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../../api/client.js";
+import PasswordInput from "../../components/ui/PasswordInput.jsx";
 import { toast } from "../../ui/feedback.js";
 
 export default function ResetPasswordPage() {
@@ -95,10 +96,8 @@ export default function ResetPasswordPage() {
 
               <div className="field">
                 <label htmlFor="resetPassword">New password</label>
-                <input
+                <PasswordInput
                   id="resetPassword"
-                  className="input"
-                  type="password"
                   placeholder="8+ characters"
                   autoComplete="new-password"
                   required
@@ -108,10 +107,8 @@ export default function ResetPasswordPage() {
               </div>
               <div className="field">
                 <label htmlFor="resetConfirm">Confirm new password</label>
-                <input
+                <PasswordInput
                   id="resetConfirm"
-                  className="input"
-                  type="password"
                   placeholder="Repeat your password"
                   autoComplete="new-password"
                   required
